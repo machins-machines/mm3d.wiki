@@ -1,0 +1,24 @@
+Machine Machins-Machines V10.
+
+== Procédure d'étalonnage du 0 de l'axe Z ==
+Cette machine dispose d'un '''capteur sur l'axe Z''' qui permet de détecter le plateau.
+
+Lorsque l'on demande à la machine de s'étalonner, elle l'utilise pour fixer son "zéro" suivant l'axe Z. Cependant entre la hauteur de la buse et la position précise du capteur il est nécessaire de corriger l'offset (paramètre de correction) appliqué sur l'axe Z.
+
+Pour cela, connecter l'imprimante dans Pronterface, puis entrer les commandes suivantes dans la console en bas à droite (liaison série avec l'imprimante qui permet de lui donner des instructions et de recevoir des réponses) :
+
+# '''G28''' ("Fait ton zéro sur tous les axes et positionne toi en (0,0,1)")
+# '''M114''' ("Affiche tes coordonnées actuelles) -> (0,0,1)
+# '''G92 Z2''' ("Maintenant considère que ta coordonnée suivant Z est 2, càd maintenant, tu es en fait en (0,0,2)")
+# La buse n'a PAS bougé, mais elle est désormais en (0,0,2)
+# Descendre pas à pas l'axe Z jusqu'à toucher le plateau (en cliquant sur Z "-0.1" dans pronterface).
+# '''M114''' -> (0,0,0.4) (0.4 est un exemple que nous utiliserons ici)
+# Dans un cas idéal sans correction, nous devrions être à (0,0,1)
+# Donc la buse est trop haute de 1 - 0.4 soit 0.6. Cela signifie qu'après la commande G28 initiale, lorsqu'elle revient à (0,0,1), il faut lui indiquer à ce moment là qu'elle est en fait à 1 + 0.6 soit 1.6.
+# Voici donc la correction à apporter dans le GCODE généré par CURA (après la ligne G28, ajouter la G92 Z1.6) :
+* G28
+* G92 Z1.6
+
+Ainsi lorsque l'impression démarre, l'imprimante fait son zéro sur tous les axes (commande G28) puis on lui corrige l'axe Z (G92 Z1.6) Pour qu'elle intègre qu'elle est en fait 0.6mm trop haut.
+
+Désolé je n'ai pas réussi à faire plus clair...
